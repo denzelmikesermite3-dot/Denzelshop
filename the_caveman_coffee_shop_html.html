@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Caveman Coffee Shop | Order Online</title>
+
+  <!-- Google Fonts: Cinzel & DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN & Custom Theme Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            caveman: {
+              bg: '#171310',
+              panel: '#211b17',
+              panelLight: '#2b231e',
+              gold: '#c58b4b',
+              goldHover: '#d89d5c',
+              cream: '#f1e3cc',
+              muted: '#a99a87',
+              border: '#493522',
+              borderStrong: '#62452c'
+            }
+          },
+          fontFamily: {
+            cinzel: ['Cinzel', 'serif'],
+            sans: ['DM Sans', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- External Stylesheet for GitHub Pages Deployment -->
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="bg-caveman-bg text-caveman-cream antialiased selection:bg-caveman-gold selection:text-caveman-bg">
+
+  <!-- ==================== STICKY NAVIGATION ==================== -->
+  <nav class="sticky top-0 z-40 h-20 bg-[#171310]/95 backdrop-blur-md border-b border-caveman-border px-4 sm:px-[8%] flex items-center justify-between">
+    <!-- Brand -->
+    <a href="#home" class="flex items-center gap-3 group">
+      <div class="w-9 h-9 rounded-lg border border-caveman-gold/60 bg-caveman-panel flex items-center justify-center text-caveman-gold group-hover:bg-caveman-gold group-hover:text-caveman-bg transition-colors">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.5 2-2.5 3.5-2.5 5.5a2.5 2.5 0 0 0 5 0c0-2-1-3.5-2.5-5.5z" />
+        </svg>
+      </div>
+      <span class="font-cinzel font-extrabold tracking-[2px] text-base sm:text-lg text-caveman-gold">
+        THE CAVEMAN
+      </span>
+    </a>
+
+    <!-- Desktop Nav Links -->
+    <div class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[1.5px] font-medium">
+      <a href="#home" class="hover:text-caveman-gold transition-colors">Home</a>
+      <a href="#about" class="hover:text-caveman-gold transition-colors">Our Story</a>
+      <a href="#menu" class="hover:text-caveman-gold transition-colors">Order Menu</a>
+      <a href="#contact" class="hover:text-caveman-gold transition-colors">Contact</a>
+    </div>
+
+    <!-- Action Buttons: Order History + Cart + Mobile Menu -->
+    <div class="flex items-center gap-2 sm:gap-3">
+      <!-- Order History Button -->
+      <button onclick="openHistoryModal()" title="Order History" class="flex items-center gap-1.5 px-3 py-2 rounded-lg border border-caveman-border bg-caveman-panel hover:border-caveman-gold text-xs uppercase tracking-wider text-caveman-cream transition-all">
+        <svg class="w-4 h-4 text-caveman-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span class="hidden sm:inline">Orders</span>
+        <span id="historyCountBadge" class="hidden bg-caveman-borderStrong text-caveman-cream text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+      </button>
+
+      <!-- Cart Drawer Trigger -->
+      <button onclick="toggleCartDrawer(true)" class="flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-lg bg-caveman-gold hover:bg-caveman-cream text-[#21150c] font-bold text-xs uppercase tracking-wider transition-all shadow-lg shadow-black/40">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg>
+        <span>Cart (<span id="navCartCount">0</span>)</span>
+      </button>
+
+      <!-- Mobile Nav Toggle -->
+      <button onclick="toggleMobileNav()" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg border border-caveman-gold text-caveman-cream hover:bg-caveman-panel">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Dropdown Navigation -->
+  <div id="mobileNav" class="hidden md:hidden fixed top-20 left-0 w-full bg-caveman-panel border-b border-caveman-border z-30 px-6 py-5 flex-col gap-4 text-center text-xs uppercase tracking-[2px] shadow-2xl">
+    <a href="#home" onclick="toggleMobileNav()" class="py-2 hover:text-caveman-gold">Home</a>
+    <a href="#about" onclick="toggleMobileNav()" class="py-2 hover:text-caveman-gold">Our Story</a>
+    <a href="#menu" onclick="toggleMobileNav()" class="py-2 hover:text-caveman-gold">Order Menu</a>
+    <a href="#contact" onclick="toggleMobileNav()" class="py-2 hover:text-caveman-gold">Contact</a>
+  </div>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <header id="home" class="hero-bg min-h-[600px] sm:min-h-[640px] flex items-center justify-center text-center px-5 py-20 border-b border-caveman-border/60">
+    <div class="max-w-3xl mx-auto animate-fade-up">
+      <div class="text-caveman-gold uppercase tracking-[5px] text-xs font-semibold mb-5">
+        Primitive Roots. Modern Brews.
+      </div>
+      <h1 class="font-cinzel font-bold text-4xl sm:text-6xl md:text-7xl leading-[1.12] text-[#f3dfc1] drop-shadow-md">
+        THE CAVEMAN<br />COFFEE SHOP
+      </h1>
+      <p class="text-[#d2c1ab] max-w-xl mx-auto mt-6 mb-9 text-base sm:text-lg leading-relaxed">
+        Discover bold flavors, handcrafted coffee, and unforgettable brews. From the first spark to the final sip, every cup tells a story—now brewed fresh to order.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#menu" class="w-full sm:w-auto px-8 py-4 rounded-lg bg-caveman-gold hover:bg-caveman-cream text-[#21150c] text-xs font-bold tracking-[2px] uppercase transition-all transform hover:-translate-y-0.5 shadow-xl">
+          Order Online Now
+        </a>
+        <a href="#about" class="w-full sm:w-auto px-8 py-4 rounded-lg border border-caveman-gold/70 hover:border-caveman-cream text-caveman-cream hover:text-caveman-gold text-xs font-bold tracking-[2px] uppercase transition-all">
+          Our Story
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== OUR STORY SECTION ==================== -->
+  <section id="about" class="bg-caveman-panel py-20 px-6 sm:px-[8%] border-b border-caveman-border">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+      <!-- Atmospheric Image with Crisp Fallback Artwork -->
+      <div class="relative rounded-xl overflow-hidden border border-caveman-borderStrong shadow-2xl group bg-[#1a1410]">
+        <img
+          src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80"
+          alt="The Caveman Coffee Shop Artisan Roasting"
+          onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+          class="w-full h-[360px] sm:h-[440px] object-cover group-hover:scale-105 transition-transform duration-700"
+        />
+        <!-- Fallback SVG Artwork if offline -->
+        <div class="hidden w-full h-[360px] sm:h-[440px] flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-[#2a2019] to-[#14100d]">
+          <svg class="w-20 h-20 text-caveman-gold mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
+            <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+            <line x1="6" y1="1" x2="6" y2="4" />
+            <line x1="10" y1="1" x2="10" y2="4" />
+            <line x1="14" y1="1" x2="14" y2="4" />
+          </svg>
+          <span class="font-cinzel text-caveman-gold text-xl tracking-widest">THE CAVEMAN ROASTERY</span>
+          <span class="text-caveman-muted text-xs mt-2">Small-Batch Fire-Roasted Beans</span>
+        </div>
+        <div class="absolute bottom-4 left-4 right-4 bg-[#171310]/90 backdrop-blur-sm border border-caveman-border px-4 py-3 rounded-lg flex items-center justify-between">
+          <div>
+            <p class="font-cinzel text-caveman-gold text-xs font-bold tracking-wider">SMALL-BATCH ROASTED</p>
+            <p class="text-caveman-muted text-xs">Prepared fresh upon every digital order</p>
+          </div>
+          <span class="text-xs font-semibold text-caveman-cream bg-caveman-borderStrong/60 px-2.5 py-1 rounded">Est. 2024</span>
+        </div>
+      </div>
+
+      <!-- Narrative -->
+      <div>
+        <div class="text-caveman-gold uppercase tracking-[5px] text-xs font-semibold mb-3">Our Story</div>
+        <h2 class="font-cinzel text-3xl sm:text-4xl text-caveman-gold font-bold leading-snug mb-6">
+          Back to the Roots.<br />Beyond the Ordinary.
+        </h2>
+        <p class="text-caveman-muted leading-relaxed mb-5 text-base">
+          Welcome to The Caveman Coffee Shop, where ancient inspiration meets modern coffee craftsmanship.
+        </p>
+        <p class="text-caveman-muted leading-relaxed mb-8 text-base">
+          Inspired by the warmth of fire, the strength of stone, and the simplicity of nature, we create distinctive coffee experiences using bold flavors and creative combinations. Customize your grind, milk, temperature, and sweetness online—and pick it up hot off the stone.
+        </p>
+
+        <!-- Collection Quick Highlights -->
+        <div class="grid grid-cols-3 gap-3 mb-8">
+          <div class="bg-caveman-bg/70 border border-caveman-border rounded-lg p-3 text-center">
+            <div class="font-cinzel text-caveman-gold font-bold text-lg">12</div>
+            <div class="text-[11px] text-caveman-muted uppercase tracking-wider mt-0.5">Craft Brews</div>
+          </div>
+          <div class="bg-caveman-bg/70 border border-caveman-border rounded-lg p-3 text-center">
+            <div class="font-cinzel text-caveman-gold font-bold text-lg">10m</div>
+            <div class="text-[11px] text-caveman-muted uppercase tracking-wider mt-0.5">Avg Prep</div>
+          </div>
+          <div class="bg-caveman-bg/70 border border-caveman-border rounded-lg p-3 text-center">
+            <div class="font-cinzel text-caveman-gold font-bold text-lg">100%</div>
+            <div class="text-[11px] text-caveman-muted uppercase tracking-wider mt-0.5">Fire Roasted</div>
+          </div>
+        </div>
+
+        <a href="#menu" class="inline-block px-7 py-3.5 rounded-lg bg-caveman-gold hover:bg-caveman-cream text-[#21150c] text-xs font-bold tracking-[2px] uppercase transition-all">
+          Discover &amp; Order Brews
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE ORDERABLE MENU SECTION ==================== -->
+  <section id="menu" class="bg-caveman-bg stone-texture py-20 px-4 sm:px-[8%]">
+    <div class="max-w-7xl mx-auto">
+      <!-- Section Heading -->
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <div class="text-caveman-gold uppercase tracking-[5px] text-xs font-semibold mb-3">Crafted With Fire &amp; Passion</div>
+        <h2 class="font-cinzel text-3xl sm:text-5xl text-caveman-gold font-bold">Explore &amp; Order The Menu</h2>
+        <p class="text-caveman-muted mt-3 text-sm sm:text-base">
+          Every brew has its own character. Customize your cup or quick-add your favorites directly to your order.
+        </p>
+      </div>
+
+      <!-- Filter Tabs & Search Controls -->
+      <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 mb-10 bg-caveman-panel/90 p-4 rounded-xl border border-caveman-border">
+        <!-- Category Filter Tabs -->
+        <div id="categoryTabs" class="flex flex-wrap items-center gap-2">
+          <button data-category="all" onclick="setCategoryFilter('all')" class="filter-tab active px-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all bg-caveman-gold text-[#21150c]">
+            All Brews (12)
+          </button>
+          <button data-category="Signature Collection" onclick="setCategoryFilter('Signature Collection')" class="filter-tab px-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all bg-caveman-bg text-caveman-muted hover:text-caveman-cream border border-caveman-border">
+            Signature Collection
+          </button>
+          <button data-category="Caveman Classics" onclick="setCategoryFilter('Caveman Classics')" class="filter-tab px-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all bg-caveman-bg text-caveman-muted hover:text-caveman-cream border border-caveman-border">
+            Caveman Classics
+          </button>
+          <button data-category="Seasonal Collection" onclick="setCategoryFilter('Seasonal Collection')" class="filter-tab px-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all bg-caveman-bg text-caveman-muted hover:text-caveman-cream border border-caveman-border">
+            Seasonal Collection
+          </button>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full lg:w-72">
+          <svg class="w-4 h-4 text-caveman-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            id="menuSearchInput"
+            type="text"
+            oninput="handleSearchInput(this.value)"
+            placeholder="Search brew or flavor"
+            class="w-full pl-10 pr-9 py-2.5 rounded-lg bg-caveman-bg border border-caveman-border focus:border-caveman-gold focus:outline-none text-sm text-caveman-cream placeholder-caveman-muted/70"
+          />
+          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-caveman-muted hover:text-caveman-cream text-xs">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Cards Grid (Populated via JS) -->
+      <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Cards rendered dynamically -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="emptyMenuState" class="hidden text-center py-16 bg-caveman-panel rounded-xl border border-caveman-border">
+        <p class="font-cinzel text-xl text-caveman-gold mb-2">No Brews Found In The Cave</p>
+        <p class="text-caveman-muted text-sm mb-5">Try adjusting your search term or switching collections.</p>
+        <button onclick="resetFilters()" class="px-5 py-2.5 rounded-lg bg-caveman-gold text-[#21150c] text-xs font-bold uppercase tracking-wider">
+          Show All Brews
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT SECTION ==================== -->
+  <section id="contact" class="bg-caveman-panel py-20 px-6 text-center border-t border-caveman-border">
+    <div class="max-w-2xl mx-auto">
+      <div class="text-caveman-gold uppercase tracking-[5px] text-xs font-semibold mb-3">Come Find Your Tribe</div>
+      <h2 class="font-cinzel text-3xl sm:text-4xl text-caveman-gold font-bold mb-5">Let's Have A Coffee</h2>
+      <p class="text-caveman-muted leading-relaxed mb-8">
+        Great coffee. Bold flavors. Good company.<br />
+        Visit our stone hearth cafe at <span class="text-caveman-cream font-medium">Brgy. Igtuble, Tubungan, Iloilo</span> • Open Daily 6:00 AM – 6:00 PM
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="mailto:hello@cavemancoffeeshop.com" class="px-7 py-3.5 rounded-lg bg-caveman-gold hover:bg-caveman-cream text-[#21150c] text-xs font-bold tracking-[2px] uppercase transition-all">
+          Get In Touch
+        </a>
+        <button onclick="toggleCartDrawer(true)" class="px-7 py-3.5 rounded-lg border border-caveman-borderStrong hover:border-caveman-gold text-caveman-cream text-xs font-bold tracking-[2px] uppercase transition-all">
+          Review Current Order
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-[#100d0b] text-center py-10 px-4 border-t border-caveman-border">
+    <h3 class="font-cinzel text-caveman-gold tracking-[3px] text-lg font-bold">THE CAVEMAN COFFEE SHOP</h3>
+    <p class="text-caveman-muted text-xs mt-2">Primitive Roots. Modern Brews.</p>
+    <p class="text-caveman-muted/70 text-xs mt-3">© 2026 The Caveman Coffee Shop. All Rights Reserved.</p>
+  </footer>
+
+  <!-- ==================== DRINK CUSTOMIZATION MODAL ==================== -->
+  <div id="customizeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-caveman-panel border border-caveman-borderStrong rounded-2xl w-full max-w-lg max-h-[92vh] overflow-y-auto shadow-2xl animate-fade-up">
+      <!-- Modal Header Image & Title -->
+      <div class="relative h-44 bg-[#171310] overflow-hidden border-b border-caveman-border">
+        <img id="modalDrinkImg" src="" alt="" class="w-full h-full object-cover opacity-75" />
+        <div class="absolute inset-0 bg-gradient-to-t from-caveman-panel via-caveman-panel/40 to-transparent"></div>
+        <button onclick="closeCustomizeModal()" aria-label="Close modal" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-[#171310]/90 border border-caveman-border text-caveman-cream hover:text-caveman-gold flex items-center justify-center transition-colors">
+          ✕
+        </button>
+        <div class="absolute bottom-3.5 left-5 right-5">
+          <span id="modalDrinkCollection" class="inline-block text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded bg-caveman-gold text-[#21150c] mb-1">
+            Signature Collection
+          </span>
+          <div class="flex items-baseline justify-between gap-2">
+            <h3 id="modalDrinkName" class="font-cinzel text-2xl font-bold text-caveman-cream">Dripstone</h3>
+            <span id="modalBasePrice" class="font-semibold text-caveman-gold text-base">₱165.00</span>
+          </div>
+          <p id="modalDrinkSubtitle" class="text-xs text-caveman-muted">Maple Latte • Rich espresso swirled with pure dark maple &amp; steamed milk</p>
+        </div>
+      </div>
+
+      <!-- Customization Form Body -->
+      <div class="p-5 sm:p-6 space-y-5">
+        <!-- 1. Size Selection -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-caveman-gold mb-2">1. Choose Vessel Size</label>
+          <div id="sizeOptions" class="grid grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <!-- 2. Temperature Selection -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-caveman-gold mb-2">2. Temperature</label>
+          <div id="tempOptions" class="grid grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- 3. Milk / Base Selection -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-caveman-gold mb-2">3. Milk / Base</label>
+          <div id="milkOptions" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+        </div>
+
+        <!-- 4. Espresso / Sweetness -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-caveman-gold mb-2">4. Espresso &amp; Sweetness</label>
+          <div id="sweetnessOptions" class="grid grid-cols-2 gap-2"></div>
+        </div>
+
+        <!-- 5. Special Instructions -->
+        <div>
+          <label for="specialInstructionsInput" class="block text-xs font-bold uppercase tracking-wider text-caveman-gold mb-1.5">
+            5. Special Instructions <span class="text-caveman-muted font-normal normal-case">(Optional)</span>
+          </label>
+          <input
+            id="specialInstructionsInput"
+            type="text"
+            maxlength="90"
+            placeholder="Extra hot, light ice, cinnamon dust"
+            class="w-full px-3.5 py-2.5 rounded-lg bg-caveman-bg border border-caveman-border focus:border-caveman-gold focus:outline-none text-sm text-caveman-cream placeholder-caveman-muted/60"
+          />
+        </div>
+
+        <!-- Quantity & Add to Order Footer -->
+        <div class="pt-3 border-t border-caveman-border flex items-center justify-between gap-4">
+          <div class="flex items-center bg-caveman-bg border border-caveman-border rounded-lg overflow-hidden">
+            <button type="button" onclick="adjustModalQty(-1)" class="w-10 h-11 flex items-center justify-center text-caveman-cream hover:bg-caveman-panelLight font-bold text-lg">−</button>
+            <span id="modalQtyDisplay" class="w-10 text-center font-bold text-sm">1</span>
+            <button type="button" onclick="adjustModalQty(1)" class="w-10 h-11 flex items-center justify-center text-caveman-cream hover:bg-caveman-panelLight font-bold text-lg">+</button>
+          </div>
+
+          <button type="button" onclick="confirmAddToCartFromModal()" class="flex-1 h-11 px-5 rounded-lg bg-caveman-gold hover:bg-caveman-cream text-[#21150c] font-bold text-xs sm:text-sm uppercase tracking-wider transition-all flex items-center justify-between shadow-lg">
+            <span>Add to Order</span>
+            <span id="modalTotalPrice">₱165.00</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-OUT CART & CHECKOUT DRAWER ==================== -->
+  <div id="cartDrawerBackdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs transition-opacity"></div>
+
+  <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-caveman-panel border-l border-caveman-borderStrong shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Drawer Header -->
+    <div class="p-5 border-b border-caveman-border flex items-center justify-between bg-[#1b1612]">
+      <div>
+        <h3 class="font-cinzel text-xl font-bold text-caveman-gold">Your Caveman Order</h3>
+        <p id="drawerItemCountSubtitle" class="text-xs text-caveman-muted mt-0.5">0 items in your basket</p>
+      </div>
+      <button onclick="toggleCartDrawer(false)" aria-label="Close Cart" class="w-9 h-9 rounded-lg border border-caveman-border hover:border-caveman-gold text-caveman-cream flex items-center justify-center">
+        ✕
+      </button>
+    </div>
+
+    <!-- Drawer Scrollable Content -->
+    <div class="flex-1 overflow-y-auto p-5 space-y-6">
+      <!-- Empty Cart State -->
+      <div id="emptyCartView" class="text-center py-14">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-caveman-bg border border-caveman-border flex items-center justify-center text-caveman-gold">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+        </div>
+        <h4 class="font-cinzel text-lg text-caveman-cream font-semibold">Your Stone Cup Is Empty</h4>
+        <p class="text-xs text-caveman-muted max-w-xs mx-auto mt-2 mb-6 leading-relaxed">
+          Explore our handcrafted signature brews, classics, and seasonal creations to start your order.
+        </p>
+        <button onclick="toggleCartDrawer(false)" class="px-6 py-3 rounded-lg bg-caveman-gold text-[#21150c] text-xs font-bold uppercase tracking-wider">
+          Browse Menu
+        </button>
+      </div>
+
+      <!-- Active Cart Items + Checkout Form -->
+      <div id="activeCartView" class="hidden space-y-6">
+        <!-- Cart Item List -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-caveman-gold">Order Items</span>
+            <button onclick="clearCart()" class="text-[11px] text-caveman-muted hover:text-red-400 underline">Clear All</button>
+          </div>
+          <div id="cartItemsContainer" class="space-y-3"></div>
+        </div>
+
+        <!-- Fulfillment Mode Toggle: Pickup vs Delivery -->
+        <div class="bg-caveman-bg p-4 rounded-xl border border-caveman-border space-y-3.5">
+          <span class="block text-xs font-bold uppercase tracking-wider text-caveman-gold">Fulfillment Method</span>
+          <div class="grid grid-cols-2 gap-2 p-1 bg-caveman-panel rounded-lg border border-caveman-border">
+            <button type="button" id="btnFulfillPickup" onclick="setFulfillmentMode('pickup')" class="py-2 rounded-md text-xs font-bold uppercase tracking-wider transition-all bg-caveman-gold text-[#21150c]">
+              Pickup (Free)
+            </button>
+            <button type="button" id="btnFulfillDelivery" onclick="setFulfillmentMode('delivery')" class="py-2 rounded-md text-xs font-bold uppercase tracking-wider transition-all text-caveman-muted hover:text-caveman-cream">
+              Delivery (+₱50.00)
+            </button>
+          </div>
+
+          <!-- Pickup Time Selector -->
+          <div id="pickupOptionsBox">
+            <label for="pickupTimeSelect" class="block text-xs text-caveman-muted mb-1">Pickup Time</label>
+            <select id="pickupTimeSelect" class="w-full px-3 py-2.5 rounded-lg bg-caveman-panel border border-caveman-border focus:border-caveman-gold focus:outline-none text-xs text-caveman-cream">
+              <option value="ASAP (10–15 mins)">ASAP (10–15 mins)</option>
+              <option value="In 30 minutes">In 30 minutes</option>
+              <option value="In 1 hour">In 1 hour</option>
+            </select>
+          </div>
+
+          <!-- Delivery Address Input -->
+          <div id="deliveryOptionsBox" class="hidden">
+            <label for="deliveryAddressInput" class="block text-xs text-caveman-muted mb-1">Delivery Street Address *</label>
+            <input
+              id="deliveryAddressInput"
+              type="text"
+              placeholder="e.g., Brgy. Poblacion, Tubungan"
+              class="w-full px-3 py-2.5 rounded-lg bg-caveman-panel border border-caveman-border focus:border-caveman-gold focus:outline-none text-xs text-caveman-cream placeholder-caveman-muted/60"
+            />
+          </div>
+        </div>
+
+        <!-- Customer Details & Payment Method -->
+        <div class="bg-caveman-bg p-4 rounded-xl border border-caveman-border space-y-3">
+          <span class="block text-xs font-bold uppercase tracking-wider text-caveman-gold">Guest &amp; Payment Info</span>
+
+          <div>
+            <label for="customerNameInput" class="block text-xs text-caveman-muted mb-1">Your Name *</label>
+            <input
+              id="customerNameInput"
+              type="text"
+              placeholder="Enter your name for the cup"
+              class="w-full px-3 py-2 rounded-lg bg-caveman-panel border border-caveman-border focus:border-caveman-gold focus:outline-none text-xs text-caveman-cream placeholder-caveman-muted/60"
+            />
+          </div>
+
+          <div>
+            <label for="customerContactInput" class="block text-xs text-caveman-muted mb-1">Phone or Email *</label>
+            <input
+              id="customerContactInput"
+              type="text"
+              placeholder="0917-123-4567 or name@email.com"
+              class="w-full px-3 py-2 rounded-lg bg-caveman-panel border border-caveman-border focus:border-caveman-gold focus:outline-none text-xs text-caveman-cream placeholder-caveman-muted/60"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs text-caveman-muted mb-1.5">Payment Method</label>
+            <div id="paymentMethodGroup" class="grid grid-cols-3 gap-2">
+              <button type="button" data-pay="GCash / Maya" onclick="setPaymentMethod('GCash / Maya')" class="pay-btn py-2 px-2 rounded-lg border border-caveman-gold bg-caveman-gold/15 text-caveman-cream text-[11px] font-semibold">
+                📱 GCash/Maya
+              </button>
+              <button type="button" data-pay="Card" onclick="setPaymentMethod('Card')" class="pay-btn py-2 px-2 rounded-lg border border-caveman-border bg-caveman-panel text-caveman-muted text-[11px] font-semibold">
+                💳 Card
+              </button>
+              <button type="button" data-pay="Cash" onclick="setPaymentMethod('Cash')" class="pay-btn py-2 px-2 rounded-lg border border-caveman-border bg-caveman-panel text-caveman-muted text-[11px] font-semibold">
+                💵 Cash
+              </button>
+            </div>
+          </div>
+
+          <!-- Validation Inline Error Message -->
+          <div id="checkoutErrorMsg" class="hidden text-xs text-red-400 bg-red-950/50 border border-red-800/70 rounded-lg px-3 py-2"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drawer Sticky Totals & Place Order Button -->
+    <div id="cartDrawerFooter" class="hidden p-5 border-t border-caveman-border bg-[#1b1612] space-y-3">
+      <div class="space-y-1.5 text-xs">
+        <div class="flex justify-between text-caveman-muted">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">₱0.00</span>
+        </div>
+        <div id="cartDeliveryRow" class="hidden flex justify-between text-caveman-muted">
+          <span>Delivery Fee</span>
+          <span>₱50.00</span>
+        </div>
+        <div class="flex justify-between text-caveman-muted">
+          <span>VAT (12%)</span>
+          <span id="cartTax">₱0.00</span>
+        </div>
+        <div class="flex justify-between text-base font-bold text-caveman-cream pt-2 border-t border-caveman-border">
+          <span class="font-cinzel text-caveman-gold">Total</span>
+          <span id="cartTotal">₱0.00</span>
+        </div>
+      </div>
+
+      <button type="button" onclick="placeOrder()" class="w-full py-3.5 rounded-lg bg-caveman-gold hover:bg-caveman-cream text-[#21150c] font-bold text-xs uppercase tracking-[2px] transition-all shadow-lg">
+        Place Order Now
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== LIVE ORDER CONFIRMATION & STATUS TRACKER MODAL ==================== -->
+  <div id="confirmationModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+    <div class="bg-caveman-panel border border-caveman-gold/60 rounded-2xl w-full max-w-lg max-h-[92vh] overflow-y-auto shadow-2xl p-6 sm:p-7 animate-fade-up">
+      <div class="text-center border-b border-caveman-border pb-5">
+        <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-caveman-gold/20 border border-caveman-gold flex items-center justify-center text-caveman-gold pulse-gold">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <span class="text-[11px] uppercase tracking-[3px] text-caveman-gold font-bold">Order Confirmed</span>
+        <h3 id="confirmOrderNumber" class="font-cinzel text-2xl sm:text-3xl font-bold text-caveman-cream mt-1">#CAV-4082</h3>
+        <p id="confirmCustomerSubtitle" class="text-xs text-caveman-muted mt-1">Prepared for Alex • Pickup (ASAP 10–15 mins)</p>
+      </div>
+
+      <!-- Live Interactive Order Progress Tracker -->
+      <div class="py-6 border-b border-caveman-border">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-caveman-gold">Live Brew Status</span>
+          <button onclick="advanceDemoOrderStatus()" class="text-[11px] px-2.5 py-1 rounded bg-caveman-bg border border-caveman-border hover:border-caveman-gold text-caveman-muted hover:text-caveman-cream transition-colors">
+            Simulate Next Stage ↻
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-center relative">
+          <div id="trackStep1" class="p-3 rounded-xl border border-caveman-gold bg-caveman-gold/15 transition-all">
+            <div class="text-lg mb-1">🔥</div>
+            <div class="font-cinzel text-[11px] font-bold text-caveman-cream">Order Received</div>
+            <div class="text-[10px] text-caveman-gold mt-0.5">Ticket Logged</div>
+          </div>
+          <div id="trackStep2" class="p-3 rounded-xl border border-caveman-border bg-caveman-bg opacity-60 transition-all">
+            <div class="text-lg mb-1">☕</div>
+            <div class="font-cinzel text-[11px] font-bold text-caveman-cream">Roasting &amp; Brewing</div>
+            <div class="text-[10px] text-caveman-muted mt-0.5">Crafting Cup</div>
+          </div>
+          <div id="trackStep3" class="p-3 rounded-xl border border-caveman-border bg-caveman-bg opacity-60 transition-all">
+            <div class="text-lg mb-1">🪨</div>
+            <div id="trackStep3Label" class="font-cinzel text-[11px] font-bold text-caveman-cream">Ready for Pickup</div>
+            <div class="text-[10px] text-caveman-muted mt-0.5">At Stone Bar</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Receipt -->
+      <div class="py-5 space-y-3">
+        <span class="block text-xs font-bold uppercase tracking-wider text-caveman-gold">Receipt Summary</span>
+        <div id="confirmReceiptItems" class="space-y-2 text-xs bg-caveman-bg p-3.5 rounded-xl border border-caveman-border max-h-44 overflow-y-auto"></div>
+
+        <div class="flex items-center justify-between text-sm font-bold pt-2">
+          <span class="text-caveman-muted">Total Paid (<span id="confirmPaymentMethod">GCash / Maya</span>)</span>
+          <span id="confirmTotalPaid" class="font-cinzel text-lg text-caveman-gold">₱0.00</span>
+        </div>
+      </div>
+
+      <!-- Modal Actions -->
+      <div class="flex flex-col sm:flex-row gap-3 pt-2">
+        <button onclick="closeConfirmationModal()" class="flex-1 py-3 rounded-lg bg-caveman-gold hover:bg-caveman-cream text-[#21150c] font-bold text-xs uppercase tracking-wider transition-all">
+          Done &amp; Back to Cafe
+        </button>
+        <button onclick="closeConfirmationModal(); openHistoryModal();" class="py-3 px-5 rounded-lg border border-caveman-borderStrong hover:border-caveman-gold text-caveman-cream text-xs font-bold uppercase tracking-wider transition-all">
+          View All Orders
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ORDER HISTORY MODAL ==================== -->
+  <div id="historyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-caveman-panel border border-caveman-borderStrong rounded-2xl w-full max-w-lg max-h-[88vh] flex flex-col shadow-2xl animate-fade-up">
+      <div class="p-5 border-b border-caveman-border flex items-center justify-between">
+        <div>
+          <h3 class="font-cinzel text-xl font-bold text-caveman-gold">Past Caveman Orders</h3>
+          <p class="text-xs text-caveman-muted">Saved locally on this device</p>
+        </div>
+        <button onclick="closeHistoryModal()" class="w-9 h-9 rounded-lg border border-caveman-border hover:border-caveman-gold text-caveman-cream flex items-center justify-center">
+          ✕
+        </button>
+      </div>
+
+      <div id="historyListContainer" class="p-5 overflow-y-auto space-y-3 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-xs w-full px-4 sm:px-0"></div>
+
+  <!-- External JavaScript for GitHub Pages Deployment -->
+  <script src="./app.js"></script>
+  <script>
+    // Fallback loader for sandboxed blob: preview iframes where ./app.js cannot load
+    if (typeof window.setCategoryFilter !== 'function') {
+      const MENU_ITEMS = [
+        {
+          id: 'dripstone',
+          name: 'Dripstone',
+          subtitle: 'Maple Latte',
+          collection: 'Signature Collection',
+          price: 165.00,
+          defaultTemp: 'Hot',
+          description: 'Double-shot fire-roasted espresso folded with pure amber maple syrup and velvety micro-foamed milk.',
+          image: 'https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'quartz',
+          name: 'Quartz',
+          subtitle: 'Coconut Breve',
+          collection: 'Signature Collection',
+          price: 175.00,
+          defaultTemp: 'Iced',
+          description: 'Rich half-and-half breve infused with toasted coconut nectar over bold espresso.',
+          image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'torchlight',
+          name: 'Torchlight',
+          subtitle: 'Toffee Cappuccino',
+          collection: 'Signature Collection',
+          price: 165.00,
+          defaultTemp: 'Hot',
+          description: 'Caramelized English toffee melted into rich espresso under a thick, airy cloud of steamed foam.',
+          image: 'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'fissure',
+          name: 'Fissure',
+          subtitle: 'Roasted Almond Latte',
+          collection: 'Signature Collection',
+          price: 165.00,
+          defaultTemp: 'Hot',
+          description: 'Warm hearth-roasted almond essence balanced with smooth espresso and creamy steamed milk.',
+          image: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'cairn',
+          name: 'Cairn',
+          subtitle: 'Smoked Butterscotch',
+          collection: 'Signature Collection',
+          price: 185.00,
+          defaultTemp: 'Hot',
+          description: 'House-crafted smoked sea-salt butterscotch layered with bold espresso and silky milk.',
+          image: 'https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'chasm',
+          name: 'Chasm',
+          subtitle: 'Gingerbread Latte',
+          collection: 'Signature Collection',
+          price: 175.00,
+          defaultTemp: 'Hot',
+          description: 'Spiced molasses, wild ginger, and warm clove steeped into a bold espresso latte.',
+          image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'cavern-mocha',
+          name: 'Cavern Mocha',
+          subtitle: 'Chocolate Mocha',
+          collection: 'Caveman Classics',
+          price: 155.00,
+          defaultTemp: 'Hot',
+          description: 'Stone-ground dark cacao melted into freshly pulled espresso and topped with rich steamed milk.',
+          image: 'https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'stalactite',
+          name: 'Stalactite',
+          subtitle: 'Vanilla Latte',
+          collection: 'Caveman Classics',
+          price: 145.00,
+          defaultTemp: 'Hot',
+          description: 'Madagascar bourbon vanilla bean syrup paired with our signature dark-roast espresso.',
+          image: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'basalt',
+          name: 'Basalt',
+          subtitle: 'Cold Brew',
+          collection: 'Caveman Classics',
+          price: 145.00,
+          defaultTemp: 'Iced',
+          description: 'Steeped for 20 hours in cold stone vessels for an ultra-smooth, low-acid, high-caffeine finish.',
+          image: 'https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'hollow',
+          name: 'Hollow',
+          subtitle: 'Black Sesame Latte',
+          collection: 'Seasonal Collection',
+          price: 185.00,
+          defaultTemp: 'Iced',
+          description: 'Nutty, earthy toasted black sesame paste whisked with honey, espresso, and cold milk.',
+          image: 'https://images.unsplash.com/photo-1551030173-122aabc4489c?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'limestone',
+          name: 'Limestone',
+          subtitle: 'Salted Pecan Latte',
+          collection: 'Seasonal Collection',
+          price: 175.00,
+          defaultTemp: 'Hot',
+          description: 'Buttery roasted pecan praline finished with a pinch of mineral sea salt and espresso.',
+          image: 'https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'silt',
+          name: 'Silt',
+          subtitle: 'Dark Cherry Mocha',
+          collection: 'Seasonal Collection',
+          price: 185.00,
+          defaultTemp: 'Hot',
+          description: 'Deep black cherry reduction swirled into bittersweet dark chocolate and espresso.',
+          image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=700&q=80'
+        }
+      ];
+
+      const SIZE_OPTIONS = [
+        { id: 'regular', label: 'Regular', oz: '12 oz', upcharge: 0.00 },
+        { id: 'large', label: 'Large', oz: '16 oz', upcharge: 20.00 },
+        { id: 'boulder', label: 'Boulder', oz: '20 oz', upcharge: 35.00 }
+      ];
+
+      const MILK_OPTIONS = [
+        { id: 'whole', label: 'Whole Milk', upcharge: 0.00 },
+        { id: 'oat', label: 'Oat Milk', upcharge: 25.00 },
+        { id: 'almond', label: 'Almond Milk', upcharge: 25.00 },
+        { id: 'coconut', label: 'Coconut Milk', upcharge: 25.00 },
+        { id: 'none', label: 'Black / None', upcharge: 0.00 }
+      ];
+
+      const SWEETNESS_OPTIONS = [
+        { id: 'standard', label: 'Standard', upcharge: 0.00 },
+        { id: 'extra-shot', label: 'Extra Shot (+₱30)', upcharge: 30.00 },
+        { id: 'less-sweet', label: 'Less Sweet', upcharge: 0.00 },
+        { id: 'sugar-free', label: 'Sugar-Free', upcharge: 0.00 }
+      ];
+
+      let activeCategory = 'all';
+      let searchQuery = '';
+      let cart = [];
+      let fulfillmentMode = 'pickup';
+      let paymentMethod = 'GCash / Maya';
+      let orderHistory = [];
+      let currentModalState = null;
+      let activeOrderTracker = null;
+      let trackerTimer = null;
+
+      function formatPeso(amount) {
+        return `₱${Number(amount).toFixed(2)}`;
+      }
+
+      function escapeHtml(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      function showToast(message) {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        toast.className = 'pointer-events-auto bg-caveman-panel border border-caveman-gold text-caveman-cream px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-xs font-medium animate-fade-up';
+        toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-caveman-gold shrink-0"></span><span class="flex-1">${escapeHtml(message)}</span>`;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(8px)';
+          toast.style.transition = 'all 0.25s ease';
+          setTimeout(() => toast.remove(), 260);
+        }, 2800);
+      }
+
+      function setCategoryFilter(category) {
+        activeCategory = category;
+        document.querySelectorAll('.filter-tab').forEach(btn => {
+          const isMatch = btn.dataset.category === category;
+          btn.className = isMatch
+            ? 'filter-tab active px-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all bg-caveman-gold text-[#21150c]'
+            : 'filter-tab px-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all bg-caveman-bg text-caveman-muted hover:text-caveman-cream border border-caveman-border';
+        });
+        renderMenuGrid();
+      }
+
+      function handleSearchInput(val) {
+        searchQuery = val.trim().toLowerCase();
+        document.getElementById('clearSearchBtn').classList.toggle('hidden', searchQuery.length === 0);
+        renderMenuGrid();
+      }
+
+      function clearSearch() {
+        document.getElementById('menuSearchInput').value = '';
+        handleSearchInput('');
+      }
+
+      function resetFilters() {
+        clearSearch();
+        setCategoryFilter('all');
+      }
+
+      function renderMenuGrid() {
+        const grid = document.getElementById('menuGrid');
+        const emptyState = document.getElementById('emptyMenuState');
+        const filtered = MENU_ITEMS.filter(item => {
+          const matchesCat = activeCategory === 'all' || item.collection === activeCategory;
+          const matchesQuery = !searchQuery ||
+            item.name.toLowerCase().includes(searchQuery) ||
+            item.subtitle.toLowerCase().includes(searchQuery) ||
+            item.description.toLowerCase().includes(searchQuery) ||
+            item.collection.toLowerCase().includes(searchQuery);
+          return matchesCat && matchesQuery;
+        });
+
+        if (!filtered.length) {
+          grid.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          return;
+        }
+        emptyState.classList.add('hidden');
+        grid.innerHTML = filtered.map(item => `
+          <article class="bg-caveman-panel border border-caveman-border hover:border-caveman-gold rounded-xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 shadow-lg group">
+            <div>
+              <div onclick="openCustomizeModal('${item.id}')" class="relative h-48 bg-[#14100d] overflow-hidden cursor-pointer">
+                <img src="${item.image}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <span class="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-[#171310]/90 text-caveman-gold border border-caveman-border">${item.collection.replace(' Collection', '')}</span>
+                <span class="absolute bottom-3 right-3 text-xs font-bold px-2.5 py-1 rounded-md bg-caveman-gold text-[#21150c] shadow">${formatPeso(item.price)}</span>
+              </div>
+              <div class="p-5 pb-3">
+                <div class="flex items-baseline justify-between gap-2">
+                  <h3 onclick="openCustomizeModal('${item.id}')" class="font-cinzel text-xl font-bold text-caveman-gold group-hover:text-caveman-cream cursor-pointer">${item.name}</h3>
+                  <span class="text-[11px] text-caveman-muted uppercase tracking-wider">${item.defaultTemp}</span>
+                </div>
+                <p class="text-xs font-semibold text-caveman-cream/90 mt-0.5">${item.subtitle}</p>
+                <p class="text-xs text-caveman-muted leading-relaxed mt-2.5 line-clamp-2">${item.description}</p>
+              </div>
+            </div>
+            <div class="p-5 pt-2 flex items-center gap-2">
+              <button type="button" onclick="openCustomizeModal('${item.id}')" class="flex-1 py-2.5 px-3 rounded-lg border border-caveman-borderStrong hover:border-caveman-gold bg-caveman-bg text-caveman-cream text-xs font-bold uppercase tracking-wider">Customize</button>
+              <button type="button" onclick="quickAddDrink('${item.id}')" class="py-2.5 px-3.5 rounded-lg bg-caveman-gold hover:bg-caveman-cream text-[#21150c] text-xs font-bold uppercase tracking-wider shadow">+ Add</button>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      function openCustomizeModal(drinkId) {
+        const drink = MENU_ITEMS.find(d => d.id === drinkId);
+        if (!drink) return;
+        currentModalState = {
+          drink,
+          size: SIZE_OPTIONS[0],
+          temp: drink.defaultTemp || 'Hot',
+          milk: drink.id === 'basalt' ? MILK_OPTIONS[4] : MILK_OPTIONS[0],
+          sweetness: SWEETNESS_OPTIONS[0],
+          qty: 1
+        };
+        document.getElementById('modalDrinkImg').src = drink.image;
+        document.getElementById('modalDrinkCollection').textContent = drink.collection;
+        document.getElementById('modalDrinkName').textContent = drink.name;
+        document.getElementById('modalBasePrice').textContent = formatPeso(drink.price);
+        document.getElementById('modalDrinkSubtitle').textContent = `${drink.subtitle} • ${drink.description}`;
+        document.getElementById('specialInstructionsInput').value = '';
+        document.getElementById('modalQtyDisplay').textContent = '1';
+        renderModalOptions();
+        updateModalCalculatedPrice();
+        const modal = document.getElementById('customizeModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeCustomizeModal() {
+        const modal = document.getElementById('customizeModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        currentModalState = null;
+      }
+
+      function renderModalOptions() {
+        if (!currentModalState) return;
+        document.getElementById('sizeOptions').innerHTML = SIZE_OPTIONS.map(s => `
+          <button type="button" onclick="selectModalSize('${s.id}')" class="p-2.5 rounded-lg border text-left ${currentModalState.size.id === s.id ? 'border-caveman-gold bg-caveman-gold/15 text-caveman-cream' : 'border-caveman-border bg-caveman-bg text-caveman-muted'}">
+            <div class="text-xs font-bold">${s.label}</div>
+            <div class="text-[11px] opacity-80">${s.oz} ${s.upcharge > 0 ? `(+${formatPeso(s.upcharge)})` : ''}</div>
+          </button>
+        `).join('');
+        const temps = currentModalState.drink.id === 'basalt' ? ['Iced', 'Hot (Steamed)'] : ['Hot', 'Iced'];
+        document.getElementById('tempOptions').innerHTML = temps.map(t => `
+          <button type="button" onclick="selectModalTemp('${t}')" class="py-2.5 px-3 rounded-lg border text-xs font-bold uppercase tracking-wider ${currentModalState.temp === t ? 'border-caveman-gold bg-caveman-gold/15 text-caveman-cream' : 'border-caveman-border bg-caveman-bg text-caveman-muted'}">${t.startsWith('Hot') ? '🔥 ' : '🧊 '}${t}</button>
+        `).join('');
+        document.getElementById('milkOptions').innerHTML = MILK_OPTIONS.map(m => `
+          <button type="button" onclick="selectModalMilk('${m.id}')" class="p-2 rounded-lg border text-left ${currentModalState.milk.id === m.id ? 'border-caveman-gold bg-caveman-gold/15 text-caveman-cream' : 'border-caveman-border bg-caveman-bg text-caveman-muted'}">
+            <div class="text-xs font-semibold">${m.label}</div>
+            <div class="text-[10px] opacity-80">${m.upcharge > 0 ? `+${formatPeso(m.upcharge)}` : 'Included'}</div>
+          </button>
+        `).join('');
+        document.getElementById('sweetnessOptions').innerHTML = SWEETNESS_OPTIONS.map(sw => `
+          <button type="button" onclick="selectModalSweetness('${sw.id}')" class="py-2 px-3 rounded-lg border text-xs font-semibold text-left ${currentModalState.sweetness.id === sw.id ? 'border-caveman-gold bg-caveman-gold/15 text-caveman-cream' : 'border-caveman-border bg-caveman-bg text-caveman-muted'}">${sw.label}</button>
+        `).join('');
+      }
+
+      function selectModalSize(id) { currentModalState.size = SIZE_OPTIONS.find(s => s.id === id); renderModalOptions(); updateModalCalculatedPrice(); }
+      function selectModalTemp(t) { currentModalState.temp = t; renderModalOptions(); }
+      function selectModalMilk(id) { currentModalState.milk = MILK_OPTIONS.find(m => m.id === id); renderModalOptions(); updateModalCalculatedPrice(); }
+      function selectModalSweetness(id) { currentModalState.sweetness = SWEETNESS_OPTIONS.find(sw => sw.id === id); renderModalOptions(); updateModalCalculatedPrice(); }
+      function adjustModalQty(delta) {
+        if (!currentModalState) return;
+        currentModalState.qty = Math.max(1, Math.min(20, currentModalState.qty + delta));
+        document.getElementById('modalQtyDisplay').textContent = currentModalState.qty;
+        updateModalCalculatedPrice();
+      }
+      function getUnitItemPrice(st) { return st.drink.price + st.size.upcharge + st.milk.upcharge + st.sweetness.upcharge; }
+      function updateModalCalculatedPrice() {
+        if (!currentModalState) return;
+        document.getElementById('modalTotalPrice').textContent = formatPeso(getUnitItemPrice(currentModalState) * currentModalState.qty);
+      }
+      function confirmAddToCartFromModal() {
+        if (!currentModalState) return;
+        const notes = document.getElementById('specialInstructionsInput').value.trim();
+        addItemToCart({
+          drinkId: currentModalState.drink.id,
+          name: currentModalState.drink.name,
+          subtitle: currentModalState.drink.subtitle,
+          size: `${currentModalState.size.label} (${currentModalState.size.oz})`,
+          temp: currentModalState.temp,
+          milk: currentModalState.milk.label,
+          sweetness: currentModalState.sweetness.label,
+          notes,
+          unitPrice: getUnitItemPrice(currentModalState),
+          qty: currentModalState.qty
+        });
+        const name = currentModalState.drink.name;
+        const qty = currentModalState.qty;
+        closeCustomizeModal();
+        showToast(`Added ${qty}× ${name} to your order`);
+      }
+      function quickAddDrink(drinkId) {
+        const drink = MENU_ITEMS.find(d => d.id === drinkId);
+        if (!drink) return;
+        addItemToCart({
+          drinkId: drink.id,
+          name: drink.name,
+          subtitle: drink.subtitle,
+          size: 'Regular (12 oz)',
+          temp: drink.defaultTemp || 'Hot',
+          milk: drink.id === 'basalt' ? 'Black / None' : 'Whole Milk',
+          sweetness: 'Standard',
+          notes: '',
+          unitPrice: drink.price,
+          qty: 1
+        });
+        showToast(`Added ${drink.name} (${drink.subtitle}) to cart`);
+      }
+      function addItemToCart(newItem) {
+        const idx = cart.findIndex(item =>
+          item.drinkId === newItem.drinkId && item.size === newItem.size &&
+          item.temp === newItem.temp && item.milk === newItem.milk &&
+          item.sweetness === newItem.sweetness && item.notes === newItem.notes
+        );
+        if (idx > -1) cart[idx].qty += newItem.qty;
+        else cart.push({ ...newItem, cartItemId: 'ci_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6) });
+        renderCartUI();
+      }
+      function updateCartItemQty(id, delta) {
+        const idx = cart.findIndex(i => i.cartItemId === id);
+        if (idx === -1) return;
+        cart[idx].qty += delta;
+        if (cart[idx].qty <= 0) cart.splice(idx, 1);
+        renderCartUI();
+      }
+      function removeCartItem(id) { cart = cart.filter(i => i.cartItemId !== id); renderCartUI(); }
+      function clearCart() { cart = []; renderCartUI(); }
+      function setFulfillmentMode(mode) {
+        fulfillmentMode = mode;
+        document.getElementById('btnFulfillPickup').className = mode === 'pickup' ? 'py-2 rounded-md text-xs font-bold uppercase tracking-wider bg-caveman-gold text-[#21150c]' : 'py-2 rounded-md text-xs font-bold uppercase tracking-wider text-caveman-muted';
+        document.getElementById('btnFulfillDelivery').className = mode === 'delivery' ? 'py-2 rounded-md text-xs font-bold uppercase tracking-wider bg-caveman-gold text-[#21150c]' : 'py-2 rounded-md text-xs font-bold uppercase tracking-wider text-caveman-muted';
+        document.getElementById('pickupOptionsBox').classList.toggle('hidden', mode !== 'pickup');
+        document.getElementById('deliveryOptionsBox').classList.toggle('hidden', mode !== 'delivery');
+        renderCartTotals();
+      }
+      function setPaymentMethod(method) {
+        paymentMethod = method;
+        document.querySelectorAll('.pay-btn').forEach(btn => {
+          btn.className = btn.dataset.pay === method
+            ? 'pay-btn py-2 px-2 rounded-lg border border-caveman-gold bg-caveman-gold/15 text-caveman-cream text-[11px] font-semibold'
+            : 'pay-btn py-2 px-2 rounded-lg border border-caveman-border bg-caveman-panel text-caveman-muted text-[11px] font-semibold';
+        });
+      }
+      function calculateTotals() {
+        const subtotal = cart.reduce((sum, i) => sum + i.unitPrice * i.qty, 0);
+        const deliveryFee = fulfillmentMode === 'delivery' ? 50.00 : 0.00;
+        const tax = subtotal * 0.12;
+        return { subtotal, deliveryFee, tax, total: subtotal + deliveryFee + tax };
+      }
+      function renderCartTotals() {
+        const { subtotal, deliveryFee, tax, total } = calculateTotals();
+        document.getElementById('cartSubtotal').textContent = formatPeso(subtotal);
+        document.getElementById('cartTax').textContent = formatPeso(tax);
+        document.getElementById('cartTotal').textContent = formatPeso(total);
+        document.getElementById('cartDeliveryRow').classList.toggle('hidden', deliveryFee <= 0);
+      }
+      function renderCartUI() {
+        const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+        document.getElementById('navCartCount').textContent = totalItems;
+        document.getElementById('drawerItemCountSubtitle').textContent = `${totalItems} ${totalItems === 1 ? 'item' : 'items'} in your basket`;
+        const isEmpty = cart.length === 0;
+        document.getElementById('emptyCartView').classList.toggle('hidden', !isEmpty);
+        document.getElementById('activeCartView').classList.toggle('hidden', isEmpty);
+        document.getElementById('cartDrawerFooter').classList.toggle('hidden', isEmpty);
+        if (!isEmpty) {
+          document.getElementById('cartItemsContainer').innerHTML = cart.map(item => `
+            <div class="bg-caveman-bg border border-caveman-border rounded-xl p-3.5">
+              <div class="flex justify-between gap-2">
+                <h4 class="font-cinzel font-bold text-sm text-caveman-cream">${item.name}</h4>
+                <span class="text-xs font-bold text-caveman-gold">${formatPeso(item.unitPrice * item.qty)}</span>
+              </div>
+              <p class="text-[11px] text-caveman-muted mt-0.5">${item.size} • ${item.temp} • ${item.milk}</p>
+              <div class="flex items-center gap-3 mt-2.5">
+                <div class="inline-flex items-center bg-caveman-panel border border-caveman-border rounded-md">
+                  <button type="button" onclick="updateCartItemQty('${item.cartItemId}', -1)" class="w-7 h-7 flex items-center justify-center text-xs font-bold">−</button>
+                  <span class="w-6 text-center text-xs font-bold">${item.qty}</span>
+                  <button type="button" onclick="updateCartItemQty('${item.cartItemId}', 1)" class="w-7 h-7 flex items-center justify-center text-xs font-bold">+</button>
+                </div>
+                <button type="button" onclick="removeCartItem('${item.cartItemId}')" class="text-[11px] text-caveman-muted hover:text-red-400">Remove</button>
+              </div>
+            </div>
+          `).join('');
+          renderCartTotals();
+        }
+      }
+      function toggleCartDrawer(open) {
+        const backdrop = document.getElementById('cartDrawerBackdrop');
+        const drawer = document.getElementById('cartDrawer');
+        if (open) {
+          backdrop.classList.remove('hidden');
+          requestAnimationFrame(() => drawer.classList.remove('translate-x-full'));
+        } else {
+          drawer.classList.add('translate-x-full');
+          setTimeout(() => backdrop.classList.add('hidden'), 280);
+        }
+      }
+      function placeOrder() {
+        const err = document.getElementById('checkoutErrorMsg');
+        err.classList.add('hidden');
+        const name = document.getElementById('customerNameInput').value.trim();
+        const contact = document.getElementById('customerContactInput').value.trim();
+        const addr = document.getElementById('deliveryAddressInput').value.trim();
+        if (!name || !contact || (fulfillmentMode === 'delivery' && !addr)) {
+          err.textContent = 'Please complete your name, contact info, and delivery address if applicable.';
+          err.classList.remove('hidden');
+          return;
+        }
+        const record = {
+          orderNumber: `#CAV-${Math.floor(1000 + Math.random() * 9000)}`,
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          customerName: name,
+          fulfillmentMode,
+          fulfillmentDetail: fulfillmentMode === 'pickup' ? `Pickup • ${document.getElementById('pickupTimeSelect').value}` : `Delivery • ${addr}`,
+          paymentMethod,
+          items: JSON.parse(JSON.stringify(cart)),
+          totals: calculateTotals(),
+          stage: 1
+        };
+        orderHistory.unshift(record);
+        document.getElementById('historyCountBadge').textContent = orderHistory.length;
+        document.getElementById('historyCountBadge').classList.remove('hidden');
+        clearCart();
+        toggleCartDrawer(false);
+        activeOrderTracker = record;
+        document.getElementById('confirmOrderNumber').textContent = record.orderNumber;
+        document.getElementById('confirmCustomerSubtitle').textContent = `Prepared for ${record.customerName} • ${record.fulfillmentDetail}`;
+        document.getElementById('confirmPaymentMethod').textContent = record.paymentMethod;
+        document.getElementById('confirmTotalPaid').textContent = formatPeso(record.totals.total);
+        document.getElementById('confirmReceiptItems').innerHTML = record.items.map(i => `<div class="flex justify-between"><span>${i.qty}× ${i.name} (${i.size.split(' ')[0]})</span><span class="text-caveman-gold font-semibold">${formatPeso(i.unitPrice * i.qty)}</span></div>`).join('');
+        updateTrackerVisuals(1);
+        const modal = document.getElementById('confirmationModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      function advanceDemoOrderStatus() {
+        if (!activeOrderTracker) return;
+        activeOrderTracker.stage = activeOrderTracker.stage >= 3 ? 1 : activeOrderTracker.stage + 1;
+        updateTrackerVisuals(activeOrderTracker.stage);
+      }
+      function updateTrackerVisuals(stage) {
+        for (let i = 1; i <= 3; i++) {
+          document.getElementById(`trackStep${i}`).className = i <= stage
+            ? 'p-3 rounded-xl border border-caveman-gold bg-caveman-gold/15 transition-all'
+            : 'p-3 rounded-xl border border-caveman-border bg-caveman-bg opacity-55 transition-all';
+        }
+      }
+      function closeConfirmationModal() {
+        if (trackerTimer) clearInterval(trackerTimer);
+        const modal = document.getElementById('confirmationModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      function openHistoryModal() {
+        const container = document.getElementById('historyListContainer');
+        container.innerHTML = orderHistory.length
+          ? orderHistory.map((ord, idx) => `<div class="bg-caveman-bg border border-caveman-border rounded-xl p-4 space-y-2"><div class="flex justify-between"><span class="font-cinzel font-bold text-caveman-gold text-sm">${ord.orderNumber}</span><span class="text-xs font-bold">${formatPeso(ord.totals.total)}</span></div><p class="text-xs text-caveman-muted">${ord.fulfillmentDetail}</p><button onclick="reorderFromHistory(${idx})" class="px-3 py-1.5 rounded-lg bg-caveman-gold/20 text-caveman-gold text-[11px] font-bold uppercase">Reorder Items</button></div>`).join('')
+          : '<p class="text-center text-xs text-caveman-muted py-10">No past orders yet.</p>';
+        const modal = document.getElementById('historyModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      function closeHistoryModal() {
+        const modal = document.getElementById('historyModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      function reorderFromHistory(idx) {
+        const ord = orderHistory[idx];
+        if (!ord) return;
+        ord.items.forEach(addItemToCart);
+        closeHistoryModal();
+        toggleCartDrawer(true);
+      }
+      function toggleMobileNav() {
+        const nav = document.getElementById('mobileNav');
+        nav.classList.toggle('hidden');
+        nav.classList.toggle('flex');
+      }
+
+      Object.assign(window, {
+        setCategoryFilter, handleSearchInput, clearSearch, resetFilters,
+        openCustomizeModal, closeCustomizeModal, selectModalSize, selectModalTemp,
+        selectModalMilk, selectModalSweetness, adjustModalQty, confirmAddToCartFromModal,
+        quickAddDrink, updateCartItemQty, removeCartItem, clearCart, setFulfillmentMode,
+        setPaymentMethod, toggleCartDrawer, placeOrder, advanceDemoOrderStatus,
+        closeConfirmationModal, openHistoryModal, closeHistoryModal, reorderFromHistory,
+        toggleMobileNav
+      });
+
+      renderMenuGrid();
+      renderCartUI();
+    }
+  </script>
+</body>
+</html>
